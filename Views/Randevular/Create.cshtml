@@ -1,0 +1,31 @@
+﻿@model VeterinerKlinikSistemi.Models.Randevu
+@{
+    ViewData["Title"] = "Yeni Randevu";
+}
+
+<h2>Yeni Randevu Oluştur</h2>
+<hr />
+
+<form asp-action="Create" method="post" class="row g-3 col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="col-12">
+        <label asp-for="EvcilHayvanId" class="form-label">Evcil Hayvan</label>
+        <select asp-for="EvcilHayvanId" asp-items="ViewBag.EvcilHayvanlar" class="form-select"></select>
+    </div>
+    <div class="col-12">
+        <label asp-for="HizmetId" class="form-label">Hizmet</label>
+        <select asp-for="HizmetId" asp-items="ViewBag.Hizmetler" class="form-select"></select>
+    </div>
+    <div class="col-12">
+        <label asp-for="VeterinerId" class="form-label">Veteriner Hekim</label>
+        <select asp-for="VeterinerId" asp-items="ViewBag.Veterinerler" class="form-select"></select>
+    </div>
+    <div class="col-12">
+        <label asp-for="BaslangicZamani" class="form-label">Başlangıç Zamanı</label>
+        <input asp-for="BaslangicZamani" type="datetime-local" class="form-control" />
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-success">Randevu Oluştur</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </div>
+</form>

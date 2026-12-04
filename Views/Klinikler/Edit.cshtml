@@ -1,0 +1,36 @@
+﻿@model VeterinerKlinikSistemi.Models.Klinik
+@{
+    ViewData["Title"] = "Klinik Düzenle";
+}
+
+<h2>Klinik Düzenle</h2>
+<hr />
+
+<form asp-action="Edit" method="post" class="row g-3 col-md-6">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="col-12">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Adres" class="form-label"></label>
+        <input asp-for="Adres" class="form-control" />
+        <span asp-validation-for="Adres" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="AcilisSaati" class="form-label"></label>
+        <input asp-for="AcilisSaati" type="time" class="form-control" />
+        <span asp-validation-for="AcilisSaati" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="KapanisSaati" class="form-label"></label>
+        <input asp-for="KapanisSaati" type="time" class="form-control" />
+        <span asp-validation-for="KapanisSaati" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-success">Güncelle</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </div>
+</form>

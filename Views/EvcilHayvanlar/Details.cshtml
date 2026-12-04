@@ -1,0 +1,64 @@
+﻿@model VeterinerKlinikSistemi.Models.EvcilHayvan
+@{
+    ViewData["Title"] = $"{Model.Ad} - Detay";
+}
+
+<h2>@Model.Ad (@Model.Tur)</h2>
+<div class="alert alert-info">@ViewBag.AsiOzeti</div>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">@TempData["Basari"]</div>
+}
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">@TempData["Hata"]</div>
+}
+
+<h4>Aşı Kayıtları</h4>
+<table class="table table-bordered table-sm mb-4">
+    <thead>
+        <tr>
+            <th>Aşı Adı</th>
+            <th>Yapıldığı Tarih</th>
+            <th>Sonraki Doz</th>
+            <th>Not</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model.AsiKayitlari)
+        {
+            <tr>
+                <td>@a.AsiAdi</td>
+                <td>@a.YapildigiTarih.ToShortDateString()</td>
+                <td>@(a.SonrakiDozTarihi?.ToShortDateString() ?? "-")</td>
+                <td>@a.Notlar</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+{
+    <h5>Yeni Aşı Kaydı Ekle</h5>
+    <form asp-action="AsiEkle" method="post" class="row g-2 col-md-8 mb-4">
+        <input type="hidden" name="evcilHayvanId" value="@Model.Id" />
+        <div class="col-md-4">
+            <input type="text" name="asiAdi" class="form-control" placeholder="Aşı Adı" required />
+        </div>
+        <div class="col-md-3">
+            <input type="date" name="yapildigiTarih" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+        </div>
+        <div class="col-md-3">
+            <input type="date" name="sonrakiDozTarihi" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Ekle</button>
+        </div>
+        <div class="col-12">
+            <input type="text" name="notlar" class="form-control" placeholder="Not (opsiyonel)" />
+        </div>
+    </form>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>

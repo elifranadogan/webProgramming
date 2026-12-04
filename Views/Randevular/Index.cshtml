@@ -1,0 +1,54 @@
+﻿@model IEnumerable<VeterinerKlinikSistemi.Models.Randevu>
+@{
+    ViewData["Title"] = "Randevular";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Randevular</h2>
+    <a asp-action="Create" class="btn btn-primary">Yeni Randevu Al</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Tarih / Saat</th>
+            <th>Evcil Hayvan</th>
+            <th>Hizmet</th>
+            <th>Veteriner</th>
+            <th>Süre / Ücret</th>
+            <th>Durum</th>
+            @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+            {
+                <th>Durum Güncelle</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.BaslangicZamani.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@r.EvcilHayvan?.Ad</td>
+                <td>@r.Hizmet?.Ad</td>
+                <td>@r.Veteriner?.AdSoyad</td>
+                <td>@r.SureDakika dk / @r.Ucret.ToString("0.##") TL</td>
+                <td>@r.Durum</td>
+                @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+                {
+                    <td>
+                        <form asp-action="DurumGuncelle" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <select name="durum" class="form-select form-select-sm">
+                                <option value="0" selected="@(r.Durum == VeterinerKlinikSistemi.Models.RandevuDurumu.Bekliyor)">Bekliyor</option>
+                                <option value="1" selected="@(r.Durum == VeterinerKlinikSistemi.Models.RandevuDurumu.Onaylandi)">Onaylandi</option>
+                                <option value="2" selected="@(r.Durum == VeterinerKlinikSistemi.Models.RandevuDurumu.Tamamlandi)">Tamamlandi</option>
+                                <option value="3" selected="@(r.Durum == VeterinerKlinikSistemi.Models.RandevuDurumu.Reddedildi)">Reddedildi</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Kaydet</button>
+                        </form>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

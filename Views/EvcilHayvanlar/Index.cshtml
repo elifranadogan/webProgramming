@@ -1,0 +1,36 @@
+﻿@model IEnumerable<VeterinerKlinikSistemi.Models.EvcilHayvan>
+@{
+    ViewData["Title"] = "Evcil Hayvanlarım";
+    var ozetler = ViewBag.AsiOzetleri as Dictionary<int, string> ?? new Dictionary<int, string>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Evcil Hayvanlar</h2>
+    <a asp-action="Create" class="btn btn-primary">Yeni Evcil Hayvan Ekle</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Tür</th>
+            <th>Irk</th>
+            <th>Kilo</th>
+            <th>Aşı Durumu Özeti</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.Ad</td>
+                <td>@e.Tur</td>
+                <td>@e.Irk</td>
+                <td>@e.Kilo kg</td>
+                <td>@(ozetler.TryGetValue(e.Id, out var ozet) ? ozet : "-")</td>
+                <td><a asp-action="Details" asp-route-id="@e.Id" class="btn btn-sm btn-outline-info">Detay & Aşılar</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

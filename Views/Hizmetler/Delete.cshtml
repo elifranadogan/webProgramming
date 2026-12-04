@@ -1,0 +1,13 @@
+﻿@model VeterinerKlinikSistemi.Models.Hizmet
+@{
+    ViewData["Title"] = "Hizmet Sil";
+}
+
+<h2>Hizmet Sil</h2>
+<div class="alert alert-warning"><strong>@Model.Ad</strong> hizmetini silmek istediğinize emin misiniz?</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

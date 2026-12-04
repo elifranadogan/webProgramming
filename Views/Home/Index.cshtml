@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="p-4 mb-4 bg-light border rounded-3">
+    <h1 class="display-6 fw-bold">Veteriner Kliniği Randevu ve Hasta Takip Sistemi</h1>
+    <p class="lead mb-3">
+        Klinik hizmetleri, veteriner hekim mesai/randevu planlaması, evcil hayvan muayene ve aşı geçmişi,
+        REST API raporları ve MCP yapay zekâ araçları tek platformda yönetilir.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Klinikler" asp-action="Index" class="btn btn-outline-primary">Klinikler</a>
+        <a asp-controller="Hizmetler" asp-action="Index" class="btn btn-outline-primary">Hizmetler</a>
+        <a asp-controller="Veterinerler" asp-action="Index" class="btn btn-outline-primary">Veterinerler</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="EvcilHayvanlar" asp-action="Index" class="btn btn-primary">Evcil Hayvanlarım</a>
+            <a asp-controller="Randevular" asp-action="Index" class="btn btn-success">Randevular</a>
+        }
+        else
+        {
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">Giriş Yap</a>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary">Kayıt Ol</a>
+        }
+    </div>
+</div>
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-6 col-md">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="fs-4 fw-bold">@ViewBag.KlinikSayisi</div>
+                <div class="text-muted small">Klinik</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="fs-4 fw-bold">@ViewBag.HizmetSayisi</div>
+                <div class="text-muted small">Hizmet</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="fs-4 fw-bold">@ViewBag.VeterinerSayisi</div>
+                <div class="text-muted small">Veteriner</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="fs-4 fw-bold">@ViewBag.EvcilHayvanSayisi</div>
+                <div class="text-muted small">Evcil Hayvan</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="fs-4 fw-bold">@ViewBag.RandevuSayisi</div>
+                <div class="text-muted small">Randevu</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">REST API Uçları</h5>
+                <ul class="mb-0 small">
+                    <li><code>GET /api/klinik/hizmetler</code> ve <code>/veterinerler</code></li>
+                    <li><code>GET /api/klinik/uygun-veterinerler?hizmetId=1&amp;tarih=...</code></li>
+                    <li><code>GET /api/klinik/evcil-hayvan/{id}/asi-takvimi</code></li>
+                    <li><code>GET /api/klinik/rapor/hizmet-ciro</code></li>
+                    <li><code>POST /api/klinik/musaitlik-kontrol</code> ve <code>/randevu-olustur</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">MCP Sunucusu (<code>/api/mcp</code>)</h5>
+                <p class="small text-muted mb-2">Yetkilendirme ile korunan JSON-RPC 2.0 araçları:</p>
+                <ul class="mb-0 small">
+                    <li><code>hizmetleri_listele</code></li>
+                    <li><code>randevu_musaitlik_kontrol</code></li>
+                    <li><code>evcil_hayvan_asi_ozeti</code></li>
+                    <li><code>randevu_olustur</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
