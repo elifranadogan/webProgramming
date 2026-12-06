@@ -156,3 +156,6 @@ Uygulama, JSON-RPC 2.0 protokolü ile çalışan ve yetkilendirme (`[Authorize]`
 
 ### MCP İstemcisi / Çağrı Ekran Görüntüsü
 ![MCP Çağrısı](docs/screenshots/04-mcp-cagrisi.png)
+
+---
+*Son güncelleme: Proje çalıştırma, ekran görüntüleri ve API uç noktaları doğrulandı.*
