@@ -106,3 +106,6 @@ build/
 # SQLite / Local DB files if needed
 *.db-shm
 *.db-wal
+
+# Temporary backup files
+*.bak
